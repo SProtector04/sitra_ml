@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edges>
+    <edge id="b_n_in" from="b_n" to="banic" numLanes="1" speed="13.89"/>
+    <edge id="b_n_out" from="banic" to="b_n" numLanes="1" speed="13.89"/>
+    <edge id="b_s_in" from="b_s" to="banic" numLanes="1" speed="13.89"/>
+    <edge id="b_s_out" from="banic" to="b_s" numLanes="1" speed="13.89"/>
+    <edge id="b_w_in" from="b_w" to="banic" numLanes="1" speed="13.89"/>
+    <edge id="b_w_out" from="banic" to="b_w" numLanes="1" speed="13.89"/>
+    <edge id="b_to_p" from="banic" to="pali" numLanes="1" speed="13.89"/>
+    <edge id="p_to_b" from="pali" to="banic" numLanes="1" speed="13.89"/>
+    <edge id="p_n_in" from="p_n" to="pali" numLanes="1" speed="13.89"/>
+    <edge id="p_n_out" from="pali" to="p_n" numLanes="1" speed="13.89"/>
+    <edge id="p_s_in" from="p_s" to="pali" numLanes="1" speed="13.89"/>
+    <edge id="p_s_out" from="pali" to="p_s" numLanes="1" speed="13.89"/>
+    <edge id="p_e_in" from="p_e" to="pali" numLanes="1" speed="13.89"/>
+    <edge id="p_e_out" from="pali" to="p_e" numLanes="1" speed="13.89"/>
+</edges>

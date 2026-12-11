@@ -1,0 +1,66 @@
+project:
+  name: "SITRA-ML"
+  timezone: "America/Managua"
+  start_datetime: "2026-09-01T00:00:00"
+  days: 7
+  interval_seconds: 225
+  random_seed: 2026
+  train_fraction: 0.7
+intersections:
+  - id: "BANIC_SUTIABA"
+    name: "BANIC - Sutiaba"
+    accesses: ["Norte", "Sur", "Este", "Oeste"]
+    dominant_axis: "N-S"
+    fixed_green_seconds:
+      N-S: 42
+      E-W: 10
+    base_vehicles_per_hour:
+      Norte: 1800
+      Sur: 1700
+      Este: 250
+      Oeste: 280
+  - id: "PALI_PROQUINSA"
+    name: "PALI - Proquinsa"
+    accesses: ["Norte", "Sur", "Este", "Oeste"]
+    dominant_axis: "E-W"
+    fixed_green_seconds:
+      N-S: 10
+      E-W: 42
+    base_vehicles_per_hour:
+      Norte: 250
+      Sur: 280
+      Este: 1800
+      Oeste: 1700
+scenarios:
+  - id: "baja"
+    demand_factor: 0.55
+  - id: "media"
+    demand_factor: 1.0
+  - id: "alta"
+    demand_factor: 1.55
+traffic:
+  peak_hours: [7, 8, 12, 13, 17, 18]
+  peak_factor: 1.8
+  weekend_factor: 0.72
+  noise_stddev: 0.12
+controller:
+  min_green_seconds: 10
+  max_green_seconds: 45
+  yellow_seconds: 3
+  all_red_seconds: 1
+  fixed_cycle_seconds: 60
+  saturation_flow_vehicles_per_hour: 1800
+simulation:
+  holdout_fraction: 0.3
+  seeds: [11, 23, 47]
+ml:
+  algorithm: "ridge"
+  ridge_alpha: 1.0
+  decision_tree_max_depth: 5
+  classification_quantiles: [0.33, 0.67]
+paths:
+  data: "data"
+  models: "models"
+  reports: "reports"
+  database: "data/procesados/sitra_ml.sqlite"
+  sumo_config: "sumo/escenario.sumocfg"

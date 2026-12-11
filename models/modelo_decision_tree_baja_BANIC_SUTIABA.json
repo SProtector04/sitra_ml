@@ -1,0 +1,61 @@
+{
+  "algorithm": "decision_tree",
+  "features": [
+    "hour_sin",
+    "hour_cos",
+    "weekday_sin",
+    "weekday_cos",
+    "origin_real",
+    "origin_synthetic",
+    "origin_interpolated",
+    "current_access_vehicles_scaled"
+  ],
+  "coefficients": {},
+  "intercepts": {},
+  "classification_thresholds": {
+    "count_north": [
+      52.0,
+      64.0
+    ],
+    "count_south": [
+      49.0,
+      61.0
+    ],
+    "count_east": [
+      7.0,
+      9.0
+    ],
+    "count_west": [
+      8.0,
+      10.0
+    ]
+  },
+  "class_representative_vehicles": {
+    "count_north": [
+      44.5,
+      57.0,
+      84.0
+    ],
+    "count_south": [
+      42.0,
+      54.0,
+      81.0
+    ],
+    "count_east": [
+      6.0,
+      7.0,
+      11.0
+    ],
+    "count_west": [
+      7.0,
+      8.0,
+      12.0
+    ]
+  },
+  "tree_depths": {
+    "count_north": 5,
+    "count_south": 5,
+    "count_east": 5,
+    "count_west": 5
+  }
+}

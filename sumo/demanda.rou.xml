@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+    <vType id="car" accel="2.6" decel="4.5" sigma="0.5" length="5" maxSpeed="13.89"/>
+    <route id="banic_ns" edges="b_n_in b_s_out"/>
+    <route id="banic_sn" edges="b_s_in b_n_out"/>
+    <route id="banic_we" edges="b_w_in b_to_p p_e_out"/>
+    <route id="banic_ew" edges="p_e_in p_to_b b_w_out"/>
+    <route id="pali_ns" edges="p_n_in p_s_out"/>
+    <route id="pali_sn" edges="p_s_in p_n_out"/>
+    <route id="pali_we" edges="b_w_in b_to_p p_e_out"/>
+    <route id="pali_ew" edges="p_e_in p_to_b b_w_out"/>
+    <flow id="b_ns" type="car" route="banic_ns" begin="0" end="3600" vehsPerHour="60"/>
+    <flow id="b_sn" type="car" route="banic_sn" begin="0" end="3600" vehsPerHour="60"/>
+    <flow id="b_we" type="car" route="banic_we" begin="0" end="3600" vehsPerHour="60"/>
+    <flow id="b_ew" type="car" route="banic_ew" begin="0" end="3600" vehsPerHour="60"/>
+    <flow id="p_ns" type="car" route="pali_ns" begin="0" end="3600" vehsPerHour="60"/>
+    <flow id="p_sn" type="car" route="pali_sn" begin="0" end="3600" vehsPerHour="60"/>
+    <flow id="p_we" type="car" route="pali_we" begin="0" end="3600" vehsPerHour="60"/>
+    <flow id="p_ew" type="car" route="pali_ew" begin="0" end="3600" vehsPerHour="60"/>
+</routes>

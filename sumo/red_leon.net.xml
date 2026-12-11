@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-10T19:21:38.092578-06:00 by Eclipse SUMO netconvert 1.28.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="C:\Users\adria\Documentos\papers\classes\fdep\proyecto_sitra_ml\sumo\red_leon.nod.xml"/>
+        <edge-files value="C:\Users\adria\Documentos\papers\classes\fdep\proyecto_sitra_ml\sumo\red_leon.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="C:\Users\adria\Documentos\papers\classes\fdep\proyecto_sitra_ml\sumo\red_leon.net.xml"/>
+    </output>
+
+    <tls_building>
+        <tls.guess value="true"/>
+    </tls_building>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="220.00,220.00" convBoundary="0.00,0.00,880.00,440.00" origBoundary="-220.00,-220.00,660.00,220.00" projParameter="!"/>
+
+    <edge id=":banic_0" function="internal">
+        <lane id=":banic_0_0" index="0" speed="6.51" length="9.03" shape="218.40,227.20 218.05,224.75 217.00,223.00 215.25,221.95 212.80,221.60"/>
+    </edge>
+    <edge id=":banic_1" function="internal">
+        <lane id=":banic_1_0" index="0" speed="13.89" length="14.40" shape="218.40,227.20 218.40,212.80"/>
+    </edge>
+    <edge id=":banic_2" function="internal">
+        <lane id=":banic_2_0" index="0" speed="8.00" length="4.07" shape="218.40,227.20 218.95,223.35 219.04,223.20"/>
+    </edge>
+    <edge id=":banic_12" function="internal">
+        <lane id=":banic_12_0" index="0" speed="8.00" length="10.13" shape="219.04,223.20 220.60,220.60 223.35,218.95 227.20,218.40"/>
+    </edge>
+    <edge id=":banic_3" function="internal">
+        <lane id=":banic_3_0" index="0" speed="6.51" length="9.03" shape="227.20,221.60 224.75,221.95 223.00,223.00 221.95,224.75 221.60,227.20"/>
+    </edge>
+    <edge id=":banic_4" function="internal">
+        <lane id=":banic_4_0" index="0" speed="13.89" length="14.40" shape="227.20,221.60 212.80,221.60"/>
+    </edge>
+    <edge id=":banic_5" function="internal">
+        <lane id=":banic_5_0" index="0" speed="8.00" length="4.07" shape="227.20,221.60 223.35,221.05 223.20,220.96"/>
+    </edge>
+    <edge id=":banic_13" function="internal">
+        <lane id=":banic_13_0" index="0" speed="8.00" length="10.13" shape="223.20,220.96 220.60,219.40 218.95,216.65 218.40,212.80"/>
+    </edge>
+    <edge id=":banic_6" function="internal">
+        <lane id=":banic_6_0" index="0" speed="6.51" length="9.03" shape="221.60,212.80 221.95,215.25 223.00,217.00 224.75,218.05 227.20,218.40"/>
+    </edge>
+    <edge id=":banic_7" function="internal">
+        <lane id=":banic_7_0" index="0" speed="13.89" length="14.40" shape="221.60,212.80 221.60,227.20"/>
+    </edge>
+    <edge id=":banic_8" function="internal">
+        <lane id=":banic_8_0" index="0" speed="8.00" length="4.07" shape="221.60,212.80 221.05,216.65 220.96,216.80"/>
+    </edge>
+    <edge id=":banic_14" function="internal">
+        <lane id=":banic_14_0" index="0" speed="8.00" length="10.13" shape="220.96,216.80 219.40,219.40 216.65,221.05 212.80,221.60"/>
+    </edge>
+    <edge id=":banic_9" function="internal">
+        <lane id=":banic_9_0" index="0" speed="6.51" length="9.03" shape="212.80,218.40 215.25,218.05 217.00,217.00 218.05,215.25 218.40,212.80"/>
+    </edge>
+    <edge id=":banic_10" function="internal">
+        <lane id=":banic_10_0" index="0" speed="13.89" length="14.40" shape="212.80,218.40 227.20,218.40"/>
+    </edge>
+    <edge id=":banic_11" function="internal">
+        <lane id=":banic_11_0" index="0" speed="8.00" length="4.07" shape="212.80,218.40 216.65,218.95 216.80,219.04"/>
+    </edge>
+    <edge id=":banic_15" function="internal">
+        <lane id=":banic_15_0" index="0" speed="8.00" length="10.13" shape="216.80,219.04 219.40,220.60 221.05,223.35 221.60,227.20"/>
+    </edge>
+    <edge id=":pali_0" function="internal">
+        <lane id=":pali_0_0" index="0" speed="6.51" length="9.03" shape="658.40,227.20 658.05,224.75 657.00,223.00 655.25,221.95 652.80,221.60"/>
+    </edge>
+    <edge id=":pali_1" function="internal">
+        <lane id=":pali_1_0" index="0" speed="13.89" length="14.40" shape="658.40,227.20 658.40,212.80"/>
+    </edge>
+    <edge id=":pali_2" function="internal">
+        <lane id=":pali_2_0" index="0" speed="8.00" length="4.07" shape="658.40,227.20 658.95,223.35 659.04,223.20"/>
+    </edge>
+    <edge id=":pali_12" function="internal">
+        <lane id=":pali_12_0" index="0" speed="8.00" length="10.13" shape="659.04,223.20 660.60,220.60 663.35,218.95 667.20,218.40"/>
+    </edge>
+    <edge id=":pali_3" function="internal">
+        <lane id=":pali_3_0" index="0" speed="6.51" length="9.03" shape="667.20,221.60 664.75,221.95 663.00,223.00 661.95,224.75 661.60,227.20"/>
+    </edge>
+    <edge id=":pali_4" function="internal">
+        <lane id=":pali_4_0" index="0" speed="13.89" length="14.40" shape="667.20,221.60 652.80,221.60"/>
+    </edge>
+    <edge id=":pali_5" function="internal">
+        <lane id=":pali_5_0" index="0" speed="8.00" length="4.07" shape="667.20,221.60 663.35,221.05 663.20,220.96"/>
+    </edge>
+    <edge id=":pali_13" function="internal">
+        <lane id=":pali_13_0" index="0" speed="8.00" length="10.13" shape="663.20,220.96 660.60,219.40 658.95,216.65 658.40,212.80"/>
+    </edge>
+    <edge id=":pali_6" function="internal">
+        <lane id=":pali_6_0" index="0" speed="6.51" length="9.03" shape="661.60,212.80 661.95,215.25 663.00,217.00 664.75,218.05 667.20,218.40"/>
+    </edge>
+    <edge id=":pali_7" function="internal">
+        <lane id=":pali_7_0" index="0" speed="13.89" length="14.40" shape="661.60,212.80 661.60,227.20"/>
+    </edge>
+    <edge id=":pali_8" function="internal">
+        <lane id=":pali_8_0" index="0" speed="8.00" length="4.07" shape="661.60,212.80 661.05,216.65 660.96,216.80"/>
+    </edge>
+    <edge id=":pali_14" function="internal">
+        <lane id=":pali_14_0" index="0" speed="8.00" length="10.13" shape="660.96,216.80 659.40,219.40 656.65,221.05 652.80,221.60"/>
+    </edge>
+    <edge id=":pali_9" function="internal">
+        <lane id=":pali_9_0" index="0" speed="6.51" length="9.03" shape="652.80,218.40 655.25,218.05 657.00,217.00 658.05,215.25 658.40,212.80"/>
+    </edge>
+    <edge id=":pali_10" function="internal">
+        <lane id=":pali_10_0" index="0" speed="13.89" length="14.40" shape="652.80,218.40 667.20,218.40"/>
+    </edge>
+    <edge id=":pali_11" function="internal">
+        <lane id=":pali_11_0" index="0" speed="8.00" length="4.07" shape="652.80,218.40 656.65,218.95 656.80,219.04"/>
+    </edge>
+    <edge id=":pali_15" function="internal">
+        <lane id=":pali_15_0" index="0" speed="8.00" length="10.13" shape="656.80,219.04 659.40,220.60 661.05,223.35 661.60,227.20"/>
+    </edge>
+
+    <edge id="b_n_in" from="b_n" to="banic" priority="-1">
+        <lane id="b_n_in_0" index="0" speed="13.89" length="212.80" shape="218.40,440.00 218.40,227.20"/>
+    </edge>
+    <edge id="b_n_out" from="banic" to="b_n" priority="-1">
+        <lane id="b_n_out_0" index="0" speed="13.89" length="212.80" shape="221.60,227.20 221.60,440.00"/>
+    </edge>
+    <edge id="b_s_in" from="b_s" to="banic" priority="-1">
+        <lane id="b_s_in_0" index="0" speed="13.89" length="212.80" shape="221.60,0.00 221.60,212.80"/>
+    </edge>
+    <edge id="b_s_out" from="banic" to="b_s" priority="-1">
+        <lane id="b_s_out_0" index="0" speed="13.89" length="212.80" shape="218.40,212.80 218.40,0.00"/>
+    </edge>
+    <edge id="b_to_p" from="banic" to="pali" priority="-1">
+        <lane id="b_to_p_0" index="0" speed="13.89" length="425.60" shape="227.20,218.40 652.80,218.40"/>
+    </edge>
+    <edge id="b_w_in" from="b_w" to="banic" priority="-1">
+        <lane id="b_w_in_0" index="0" speed="13.89" length="212.80" shape="0.00,218.40 212.80,218.40"/>
+    </edge>
+    <edge id="b_w_out" from="banic" to="b_w" priority="-1">
+        <lane id="b_w_out_0" index="0" speed="13.89" length="212.80" shape="212.80,221.60 0.00,221.60"/>
+    </edge>
+    <edge id="p_e_in" from="p_e" to="pali" priority="-1">
+        <lane id="p_e_in_0" index="0" speed="13.89" length="212.80" shape="880.00,221.60 667.20,221.60"/>
+    </edge>
+    <edge id="p_e_out" from="pali" to="p_e" priority="-1">
+        <lane id="p_e_out_0" index="0" speed="13.89" length="212.80" shape="667.20,218.40 880.00,218.40"/>
+    </edge>
+    <edge id="p_n_in" from="p_n" to="pali" priority="-1">
+        <lane id="p_n_in_0" index="0" speed="13.89" length="212.80" shape="658.40,440.00 658.40,227.20"/>
+    </edge>
+    <edge id="p_n_out" from="pali" to="p_n" priority="-1">
+        <lane id="p_n_out_0" index="0" speed="13.89" length="212.80" shape="661.60,227.20 661.60,440.00"/>
+    </edge>
+    <edge id="p_s_in" from="p_s" to="pali" priority="-1">
+        <lane id="p_s_in_0" index="0" speed="13.89" length="212.80" shape="661.60,0.00 661.60,212.80"/>
+    </edge>
+    <edge id="p_s_out" from="pali" to="p_s" priority="-1">
+        <lane id="p_s_out_0" index="0" speed="13.89" length="212.80" shape="658.40,212.80 658.40,0.00"/>
+    </edge>
+    <edge id="p_to_b" from="pali" to="banic" priority="-1">
+        <lane id="p_to_b_0" index="0" speed="13.89" length="425.60" shape="652.80,221.60 227.20,221.60"/>
+    </edge>
+
+    <tlLogic id="banic" type="static" programID="0" offset="0">
+        <phase duration="42" state="GGgrrrGGgrrr"/>
+        <phase duration="3"  state="yyyrrryyyrrr"/>
+        <phase duration="42" state="rrrGGgrrrGGg"/>
+        <phase duration="3"  state="rrryyyrrryyy"/>
+    </tlLogic>
+    <tlLogic id="pali" type="static" programID="0" offset="0">
+        <phase duration="42" state="GGgrrrGGgrrr"/>
+        <phase duration="3"  state="yyyrrryyyrrr"/>
+        <phase duration="42" state="rrrGGgrrrGGg"/>
+        <phase duration="3"  state="rrryyyrrryyy"/>
+    </tlLogic>
+
+    <junction id="b_n" type="dead_end" x="220.00" y="440.00" incLanes="b_n_out_0" intLanes="" shape="220.00,440.00 223.20,440.00 220.00,440.00"/>
+    <junction id="b_s" type="dead_end" x="220.00" y="0.00" incLanes="b_s_out_0" intLanes="" shape="220.00,0.00 216.80,0.00 220.00,0.00"/>
+    <junction id="b_w" type="dead_end" x="0.00" y="220.00" incLanes="b_w_out_0" intLanes="" shape="0.00,220.00 0.00,223.20 0.00,220.00"/>
+    <junction id="banic" type="traffic_light" x="220.00" y="220.00" incLanes="b_n_in_0 p_to_b_0 b_s_in_0 b_w_in_0" intLanes=":banic_0_0 :banic_1_0 :banic_12_0 :banic_3_0 :banic_4_0 :banic_13_0 :banic_6_0 :banic_7_0 :banic_14_0 :banic_9_0 :banic_10_0 :banic_15_0" shape="216.80,227.20 223.20,227.20 223.64,224.98 224.20,224.20 224.98,223.64 225.98,223.31 227.20,223.20 227.20,216.80 224.98,216.36 224.20,215.80 223.64,215.02 223.31,214.02 223.20,212.80 216.80,212.80 216.36,215.02 215.80,215.80 215.02,216.36 214.02,216.69 212.80,216.80 212.80,223.20 215.02,223.64 215.80,224.20 216.36,224.98 216.69,225.98">
+        <request index="0"  response="000000000000" foes="000100010000" cont="0"/>
+        <request index="1"  response="100000100000" foes="111100110000" cont="0"/>
+        <request index="2"  response="100111100000" foes="110111110000" cont="1"/>
+        <request index="3"  response="000010000000" foes="100010000000" cont="0"/>
+        <request index="4"  response="000110000111" foes="100110000111" cont="0"/>
+        <request index="5"  response="011110000110" foes="111110000110" cont="1"/>
+        <request index="6"  response="000000000000" foes="010000000100" cont="0"/>
+        <request index="7"  response="100000100000" foes="110000111100" cont="0"/>
+        <request index="8"  response="100000100011" foes="110000110111" cont="1"/>
+        <request index="9"  response="000000000010" foes="000000100010" cont="0"/>
+        <request index="10" response="000111000110" foes="000111100110" cont="0"/>
+        <request index="11" response="000110111110" foes="000110111110" cont="1"/>
+    </junction>
+    <junction id="p_e" type="dead_end" x="880.00" y="220.00" incLanes="p_e_out_0" intLanes="" shape="880.00,220.00 880.00,216.80 880.00,220.00"/>
+    <junction id="p_n" type="dead_end" x="660.00" y="440.00" incLanes="p_n_out_0" intLanes="" shape="660.00,440.00 663.20,440.00 660.00,440.00"/>
+    <junction id="p_s" type="dead_end" x="660.00" y="0.00" incLanes="p_s_out_0" intLanes="" shape="660.00,0.00 656.80,0.00 660.00,0.00"/>
+    <junction id="pali" type="traffic_light" x="660.00" y="220.00" incLanes="p_n_in_0 p_e_in_0 p_s_in_0 b_to_p_0" intLanes=":pali_0_0 :pali_1_0 :pali_12_0 :pali_3_0 :pali_4_0 :pali_13_0 :pali_6_0 :pali_7_0 :pali_14_0 :pali_9_0 :pali_10_0 :pali_15_0" shape="656.80,227.20 663.20,227.20 663.64,224.98 664.20,224.20 664.98,223.64 665.98,223.31 667.20,223.20 667.20,216.80 664.98,216.36 664.20,215.80 663.64,215.02 663.31,214.02 663.20,212.80 656.80,212.80 656.36,215.02 655.80,215.80 655.02,216.36 654.02,216.69 652.80,216.80 652.80,223.20 655.02,223.64 655.80,224.20 656.36,224.98 656.69,225.98">
+        <request index="0"  response="000000000000" foes="000100010000" cont="0"/>
+        <request index="1"  response="100000100000" foes="111100110000" cont="0"/>
+        <request index="2"  response="100111100000" foes="110111110000" cont="1"/>
+        <request index="3"  response="000010000000" foes="100010000000" cont="0"/>
+        <request index="4"  response="000110000111" foes="100110000111" cont="0"/>
+        <request index="5"  response="011110000110" foes="111110000110" cont="1"/>
+        <request index="6"  response="000000000000" foes="010000000100" cont="0"/>
+        <request index="7"  response="100000100000" foes="110000111100" cont="0"/>
+        <request index="8"  response="100000100011" foes="110000110111" cont="1"/>
+        <request index="9"  response="000000000010" foes="000000100010" cont="0"/>
+        <request index="10" response="000111000110" foes="000111100110" cont="0"/>
+        <request index="11" response="000110111110" foes="000110111110" cont="1"/>
+    </junction>
+
+    <junction id=":banic_12_0" type="internal" x="219.04" y="223.20" incLanes=":banic_2_0 b_s_in_0" intLanes=":banic_4_0 :banic_5_0 :banic_6_0 :banic_7_0 :banic_10_0 :banic_11_0"/>
+    <junction id=":banic_13_0" type="internal" x="223.20" y="220.96" incLanes=":banic_5_0 b_w_in_0" intLanes=":banic_1_0 :banic_2_0 :banic_7_0 :banic_8_0 :banic_9_0 :banic_10_0"/>
+    <junction id=":banic_14_0" type="internal" x="220.96" y="216.80" incLanes=":banic_8_0 b_n_in_0" intLanes=":banic_0_0 :banic_1_0 :banic_4_0 :banic_5_0 :banic_10_0 :banic_11_0"/>
+    <junction id=":banic_15_0" type="internal" x="216.80" y="219.04" incLanes=":banic_11_0 p_to_b_0" intLanes=":banic_1_0 :banic_2_0 :banic_3_0 :banic_4_0 :banic_7_0 :banic_8_0"/>
+    <junction id=":pali_12_0" type="internal" x="659.04" y="223.20" incLanes=":pali_2_0 p_s_in_0" intLanes=":pali_4_0 :pali_5_0 :pali_6_0 :pali_7_0 :pali_10_0 :pali_11_0"/>
+    <junction id=":pali_13_0" type="internal" x="663.20" y="220.96" incLanes=":pali_5_0 b_to_p_0" intLanes=":pali_1_0 :pali_2_0 :pali_7_0 :pali_8_0 :pali_9_0 :pali_10_0"/>
+    <junction id=":pali_14_0" type="internal" x="660.96" y="216.80" incLanes=":pali_8_0 p_n_in_0" intLanes=":pali_0_0 :pali_1_0 :pali_4_0 :pali_5_0 :pali_10_0 :pali_11_0"/>
+    <junction id=":pali_15_0" type="internal" x="656.80" y="219.04" incLanes=":pali_11_0 p_e_in_0" intLanes=":pali_1_0 :pali_2_0 :pali_3_0 :pali_4_0 :pali_7_0 :pali_8_0"/>
+
+    <connection from="b_n_in" to="b_w_out" fromLane="0" toLane="0" via=":banic_0_0" tl="banic" linkIndex="0" dir="r" state="O"/>
+    <connection from="b_n_in" to="b_s_out" fromLane="0" toLane="0" via=":banic_1_0" tl="banic" linkIndex="1" dir="s" state="O"/>
+    <connection from="b_n_in" to="b_to_p" fromLane="0" toLane="0" via=":banic_2_0" tl="banic" linkIndex="2" dir="l" state="o"/>
+    <connection from="b_s_in" to="b_to_p" fromLane="0" toLane="0" via=":banic_6_0" tl="banic" linkIndex="6" dir="r" state="O"/>
+    <connection from="b_s_in" to="b_n_out" fromLane="0" toLane="0" via=":banic_7_0" tl="banic" linkIndex="7" dir="s" state="O"/>
+    <connection from="b_s_in" to="b_w_out" fromLane="0" toLane="0" via=":banic_8_0" tl="banic" linkIndex="8" dir="l" state="o"/>
+    <connection from="b_to_p" to="p_s_out" fromLane="0" toLane="0" via=":pali_9_0" tl="pali" linkIndex="9" dir="r" state="o"/>
+    <connection from="b_to_p" to="p_e_out" fromLane="0" toLane="0" via=":pali_10_0" tl="pali" linkIndex="10" dir="s" state="o"/>
+    <connection from="b_to_p" to="p_n_out" fromLane="0" toLane="0" via=":pali_11_0" tl="pali" linkIndex="11" dir="l" state="o"/>
+    <connection from="b_w_in" to="b_s_out" fromLane="0" toLane="0" via=":banic_9_0" tl="banic" linkIndex="9" dir="r" state="o"/>
+    <connection from="b_w_in" to="b_to_p" fromLane="0" toLane="0" via=":banic_10_0" tl="banic" linkIndex="10" dir="s" state="o"/>
+    <connection from="b_w_in" to="b_n_out" fromLane="0" toLane="0" via=":banic_11_0" tl="banic" linkIndex="11" dir="l" state="o"/>
+    <connection from="p_e_in" to="p_n_out" fromLane="0" toLane="0" via=":pali_3_0" tl="pali" linkIndex="3" dir="r" state="o"/>
+    <connection from="p_e_in" to="p_to_b" fromLane="0" toLane="0" via=":pali_4_0" tl="pali" linkIndex="4" dir="s" state="o"/>
+    <connection from="p_e_in" to="p_s_out" fromLane="0" toLane="0" via=":pali_5_0" tl="pali" linkIndex="5" dir="l" state="o"/>
+    <connection from="p_n_in" to="p_to_b" fromLane="0" toLane="0" via=":pali_0_0" tl="pali" linkIndex="0" dir="r" state="O"/>
+    <connection from="p_n_in" to="p_s_out" fromLane="0" toLane="0" via=":pali_1_0" tl="pali" linkIndex="1" dir="s" state="O"/>
+    <connection from="p_n_in" to="p_e_out" fromLane="0" toLane="0" via=":pali_2_0" tl="pali" linkIndex="2" dir="l" state="o"/>
+    <connection from="p_s_in" to="p_e_out" fromLane="0" toLane="0" via=":pali_6_0" tl="pali" linkIndex="6" dir="r" state="O"/>
+    <connection from="p_s_in" to="p_n_out" fromLane="0" toLane="0" via=":pali_7_0" tl="pali" linkIndex="7" dir="s" state="O"/>
+    <connection from="p_s_in" to="p_to_b" fromLane="0" toLane="0" via=":pali_8_0" tl="pali" linkIndex="8" dir="l" state="o"/>
+    <connection from="p_to_b" to="b_n_out" fromLane="0" toLane="0" via=":banic_3_0" tl="banic" linkIndex="3" dir="r" state="o"/>
+    <connection from="p_to_b" to="b_w_out" fromLane="0" toLane="0" via=":banic_4_0" tl="banic" linkIndex="4" dir="s" state="o"/>
+    <connection from="p_to_b" to="b_s_out" fromLane="0" toLane="0" via=":banic_5_0" tl="banic" linkIndex="5" dir="l" state="o"/>
+
+    <connection from=":banic_0" to="b_w_out" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":banic_1" to="b_s_out" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":banic_2" to="b_to_p" fromLane="0" toLane="0" via=":banic_12_0" dir="l" state="m"/>
+    <connection from=":banic_12" to="b_to_p" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":banic_3" to="b_n_out" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":banic_4" to="b_w_out" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":banic_5" to="b_s_out" fromLane="0" toLane="0" via=":banic_13_0" dir="l" state="m"/>
+    <connection from=":banic_13" to="b_s_out" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":banic_6" to="b_to_p" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":banic_7" to="b_n_out" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":banic_8" to="b_w_out" fromLane="0" toLane="0" via=":banic_14_0" dir="l" state="m"/>
+    <connection from=":banic_14" to="b_w_out" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":banic_9" to="b_s_out" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":banic_10" to="b_to_p" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":banic_11" to="b_n_out" fromLane="0" toLane="0" via=":banic_15_0" dir="l" state="m"/>
+    <connection from=":banic_15" to="b_n_out" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":pali_0" to="p_to_b" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":pali_1" to="p_s_out" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":pali_2" to="p_e_out" fromLane="0" toLane="0" via=":pali_12_0" dir="l" state="m"/>
+    <connection from=":pali_12" to="p_e_out" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":pali_3" to="p_n_out" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":pali_4" to="p_to_b" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":pali_5" to="p_s_out" fromLane="0" toLane="0" via=":pali_13_0" dir="l" state="m"/>
+    <connection from=":pali_13" to="p_s_out" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":pali_6" to="p_e_out" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":pali_7" to="p_n_out" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":pali_8" to="p_to_b" fromLane="0" toLane="0" via=":pali_14_0" dir="l" state="m"/>
+    <connection from=":pali_14" to="p_to_b" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":pali_9" to="p_s_out" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":pali_10" to="p_e_out" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":pali_11" to="p_n_out" fromLane="0" toLane="0" via=":pali_15_0" dir="l" state="m"/>
+    <connection from=":pali_15" to="p_n_out" fromLane="0" toLane="0" dir="l" state="M"/>
+
+</net>

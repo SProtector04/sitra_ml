@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nodes>
+    <node id="banic" x="0" y="0" type="traffic_light"/>
+    <node id="b_n" x="0" y="220" type="priority"/>
+    <node id="b_s" x="0" y="-220" type="priority"/>
+    <node id="b_w" x="-220" y="0" type="priority"/>
+    <node id="pali" x="440" y="0" type="traffic_light"/>
+    <node id="p_n" x="440" y="220" type="priority"/>
+    <node id="p_s" x="440" y="-220" type="priority"/>
+    <node id="p_e" x="660" y="0" type="priority"/>
+</nodes>
