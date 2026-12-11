@@ -11,6 +11,7 @@ from xml.etree import ElementTree
 from sitra_ml.cli import _parser, main
 from sitra_ml.config import load_config
 from sitra_ml.controller import decide_control, train_model
+from sitra_ml.database_diagrams import generate_database_diagrams
 from sitra_ml.dataset import (
     expected_rows,
     generate_rows,
@@ -269,6 +270,64 @@ class ControlTests(unittest.TestCase):
 
 
 class StorageTests(unittest.TestCase):
+    def test_database_visualization_exports_schema_and_data_charts(self):
+        config = load_config()
+        with tempfile.TemporaryDirectory() as temporary:
+            config["paths"]["database"] = str(Path(temporary) / "sitra.sqlite")
+            source = Path(temporary) / "counts.csv"
+            row = {
+                "timestamp": "2026-09-01T00:00:00",
+                "intersection_id": "BANIC_SUTIABA",
+                "intersection_name": "BANIC - Sutiaba",
+                "scenario_id": "baja",
+                "count_north": 1,
+                "count_south": 2,
+                "count_east": 3,
+                "count_west": 4,
+                "total_count": 10,
+                "source": "sintetico",
+                "seed": 8,
+            }
+            write_csv([row], source)
+            store_csv_files(config, [source])
+            store_results(
+                config,
+                [
+                    {
+                        "scenario_id": "baja",
+                        "intersection_id": "BANIC_SUTIABA",
+                        "controller": controller,
+                        "engine": "analitico",
+                        "model_algorithm": "ridge",
+                        "seed": 11,
+                        "evaluation_records": 1,
+                        "wait_seconds_per_vehicle": wait,
+                        "delay_seconds_per_vehicle": 1.0,
+                        "mean_queue_vehicles": 2.0,
+                        "max_queue_vehicles": 3.0,
+                        "completion_rate": 1.0,
+                        "vehicles_arrived": 10.0,
+                    }
+                    for controller, wait in (("fijo", 10.0), ("adaptativo", 8.0))
+                ],
+            )
+            output_dir = Path(temporary) / "diagrams"
+            outputs = generate_database_diagrams(config, output_dir)
+            names = {path.name for path in outputs}
+            self.assertTrue(
+                {
+                    "modelo_entidad_relacion.png",
+                    "modelo_entidad_relacion.svg",
+                    "relaciones_tablas.png",
+                    "relaciones_tablas.svg",
+                    "registros_por_tabla.png",
+                    "mediciones_por_origen.png",
+                    "mediciones_por_escenario.png",
+                    "metricas_experimentos.png",
+                }.issubset(names)
+            )
+            self.assertTrue(all(path.stat().st_size > 0 for path in outputs))
+
     def test_sqlite_dataset_and_results_roundtrip(self):
         config = load_config()
         with tempfile.TemporaryDirectory() as temporary:

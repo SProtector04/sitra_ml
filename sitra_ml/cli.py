@@ -14,6 +14,7 @@ from typing import Any
 
 from .config import DEFAULT_CONFIG, ROOT, load_config
 from .controller import decide_control, save_model, train_model
+from .database_diagrams import generate_database_diagrams
 from .dataset import expected_rows, generate_rows, read_csv, write_csv
 from .reporting import generate_charts, present_results
 from .simulation import evaluate_dataset, write_results
@@ -221,6 +222,15 @@ def graph_results(
     return outputs
 
 
+def graph_database(config: dict[str, Any]) -> list[Path]:
+    output_dir = _path(config, "reports", "modelo_bd")
+    outputs = generate_database_diagrams(config, output_dir)
+    print("Diagramas de la base generados:")
+    for path in outputs:
+        print(f"  {path}")
+    return outputs
+
+
 def launch_streamlit(config: dict[str, Any]) -> str:
     reports = _path(config, "reports")
     reports.mkdir(parents=True, exist_ok=True)
@@ -418,6 +428,7 @@ def _parser() -> argparse.ArgumentParser:
         ("simular", "Comparar los controladores y persistir métricas."),
         ("reportar", "Presentar resultados y exportar CSV, PNG y PDF."),
         ("graficar", "Crear gráficas PNG y un PDF desde las métricas guardadas."),
+        ("graficar-bd", "Diagramar el modelo y contenido de la base de datos."),
         ("verificar-bd", "Probar conexión y esquema de base de datos."),
         ("menu", "Abrir el menú del laboratorio en terminal."),
         ("todo", "Ejecutar el flujo local completo."),
@@ -525,6 +536,8 @@ def main(argv: list[str] | None = None, forced_command: str | None = None) -> in
             report(config)
         elif args.command == "graficar":
             graph_results(config, args.engine, args.algorithm)
+        elif args.command == "graficar-bd":
+            graph_database(config)
         elif args.command == "verificar-bd":
             dialect, counts = verify_database(config)
             print(f"Conexión {dialect} verificada: {counts}")

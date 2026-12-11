@@ -164,6 +164,21 @@ el árbol clasifica niveles. El controlador de reglas distribuye el verde según
 la demanda pronosticada y se compara con el plan fijo; no se usan redes
 neuronales ni aprendizaje por refuerzo.
 
+## Diagramas del modelo de base de datos
+
+Genera visualizaciones del esquema activo y de sus datos con:
+
+```powershell
+python main.py graficar-bd
+```
+
+Los archivos se guardan en `reports/modelo_bd/`: modelo entidad-relación y
+relaciones entre tablas en PNG/SVG, filas por tabla, mediciones por procedencia
+y escenario, y métricas de experimentos cuando existen resultados. El esquema
+se obtiene de SQLite o PostgreSQL según la configuración de conexión. Graphviz
+debe estar instalado en el sistema y disponible en `PATH`, además de instalar
+las dependencias Python del proyecto.
+
 ## Base de datos
 
 `database/schema.sql` define intersecciones, accesos, fases, mediciones
@@ -172,7 +187,3 @@ y resultados. Con `SITRA_DATABASE_URL`, el almacenamiento selecciona
 PostgreSQL; sin ella, usa SQLite local.
 Los informes presentan el motor de la última simulación para no mezclar métricas
 SUMO y analíticas en una misma comparación.
-#   s i t r a _ m l  
- #   s i t r a _ m l  
- #   s i t r a _ m l  
- 
