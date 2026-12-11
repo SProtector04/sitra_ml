@@ -1,6 +1,12 @@
 import argparse
 import csv
+import os
+import socket
+import subprocess
 import sys
+import time
+from urllib.error import URLError
+from urllib.request import urlopen
 from collections import defaultdict
 from copy import deepcopy
 from pathlib import Path
@@ -215,6 +221,79 @@ def graph_results(
     return outputs
 
 
+def launch_streamlit(config: dict[str, Any]) -> str:
+    reports = _path(config, "reports")
+    reports.mkdir(parents=True, exist_ok=True)
+    log_path = reports / "streamlit.log"
+    pid_path = reports / "streamlit.pid"
+    try:
+        with socket.socket() as listener:
+            listener.bind(("127.0.0.1", 8501))
+    except OSError as error:
+        raise RuntimeError(
+            "El puerto 8501 ya está ocupado. Cierra el otro servidor Streamlit "
+            "o libera ese puerto antes de ejecutar todo."
+        ) from error
+
+    command = [
+        sys.executable,
+        "-m",
+        "streamlit",
+        "run",
+        str(ROOT / "streamlit_app.py"),
+        "--server.address",
+        "127.0.0.1",
+        "--server.port",
+        "8501",
+        "--server.headless",
+        "false",
+    ]
+    creation_flags = 0
+    process_options: dict[str, Any] = {}
+    if os.name == "nt":
+        creation_flags = subprocess.CREATE_NEW_PROCESS_GROUP | subprocess.DETACHED_PROCESS
+    else:
+        process_options["start_new_session"] = True
+
+    with log_path.open("a", encoding="utf-8") as log_file:
+        process = subprocess.Popen(
+            command,
+            cwd=ROOT,
+            stdin=subprocess.DEVNULL,
+            stdout=log_file,
+            stderr=subprocess.STDOUT,
+            creationflags=creation_flags,
+            **process_options,
+        )
+
+    url = "http://127.0.0.1:8501"
+    deadline = time.monotonic() + 20
+    while time.monotonic() < deadline:
+        if process.poll() is not None:
+            break
+        try:
+            with urlopen(url, timeout=1) as response:
+                if response.status == 200:
+                    pid_path.write_text(str(process.pid), encoding="utf-8")
+                    print(f"Tablero Streamlit iniciado: {url}")
+                    print(
+                        f"Proceso: {process.pid}; PID: {pid_path}; "
+                        f"registro: {log_path}"
+                    )
+                    return url
+        except (OSError, URLError):
+            time.sleep(0.25)
+
+    if process.poll() is None:
+        process.terminate()
+        process.wait(timeout=5)
+    log_lines = log_path.read_text(encoding="utf-8", errors="replace").splitlines()
+    details = "\n".join(log_lines[-20:])
+    raise RuntimeError(
+        f"Streamlit no inició en {url}. Revisa {log_path}.\n{details}"
+    )
+
+
 def _show_database_summary(config: dict[str, Any]) -> None:
     results = fetch_results(config)
     if not results:
@@ -357,13 +436,18 @@ def _parser() -> argparse.ArgumentParser:
             subparser.add_argument(
                 "--engine",
                 choices=("auto", "sumo", "analitico"),
-                default="auto",
-                help="Motor de simulación que usará el flujo completo.",
+                default="sumo",
+                help="Motor de simulación; SUMO es el predeterminado.",
             )
             subparser.add_argument(
                 "--algorithm",
                 choices=("ridge", "decision_tree"),
                 help="Predictor de demanda; Ridge es el predeterminado.",
+            )
+            subparser.add_argument(
+                "--no-streamlit",
+                action="store_true",
+                help="No iniciar el tablero local al finalizar el flujo.",
             )
     if simulation_parser:
         simulation_parser.add_argument(
@@ -453,6 +537,8 @@ def main(argv: list[str] | None = None, forced_command: str | None = None) -> in
             train_models(config, files, args.algorithm)
             simulate(config, files, args.engine, args.algorithm)
             report(config)
+            if not args.no_streamlit:
+                launch_streamlit(config)
     except (OSError, RuntimeError, ValueError, ImportError) as error:
         print(f"Error: {error}", file=sys.stderr)
         return 1

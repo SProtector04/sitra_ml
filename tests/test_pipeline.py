@@ -5,8 +5,10 @@ import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 from xml.etree import ElementTree
 
+from sitra_ml.cli import _parser, main
 from sitra_ml.config import load_config
 from sitra_ml.controller import decide_control, train_model
 from sitra_ml.dataset import (
@@ -26,6 +28,28 @@ from sitra_ml.storage import (
     verify_database,
 )
 from sitra_ml.sumo_engine import _route_file
+
+
+class CliTests(unittest.TestCase):
+    def test_todo_defaults_to_sumo_and_starts_streamlit(self):
+        args = _parser().parse_args(["todo"])
+        self.assertEqual(args.engine, "sumo")
+        self.assertFalse(args.no_streamlit)
+
+    def test_todo_can_skip_streamlit_after_analytic_run(self):
+        with (
+            patch("sitra_ml.cli.generate"),
+            patch("sitra_ml.cli._dataset_files", return_value=[]),
+            patch("sitra_ml.cli.store_csv_files"),
+            patch("sitra_ml.cli.train_models"),
+            patch("sitra_ml.cli.simulate") as simulate,
+            patch("sitra_ml.cli.report"),
+            patch("sitra_ml.cli.launch_streamlit") as launch,
+        ):
+            result = main(["todo", "--engine", "analitico", "--no-streamlit"])
+        self.assertEqual(result, 0)
+        self.assertEqual(simulate.call_args.args[2], "analitico")
+        launch.assert_not_called()
 
 
 class DatasetTests(unittest.TestCase):
