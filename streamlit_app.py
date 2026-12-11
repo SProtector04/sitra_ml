@@ -171,6 +171,10 @@ with left:
     wait_chart = wait_chart.reindex(
         columns=[name for name in ("fijo", "adaptativo") if name in wait_chart.columns]
     )
+    wait_chart.index = [
+        f"{scenario} / {intersection}"
+        for scenario, intersection in wait_chart.index
+    ]
     st.bar_chart(wait_chart, color=["#315C68", "#D39139"], horizontal=True)
     st.caption("Comparación de la media por escenario e intersección.")
 
@@ -216,9 +220,10 @@ if measurements:
         aggfunc="sum",
     ).sort_index()
     demand.columns = [f"{scenario} · {access}" for scenario, access in demand.columns]
+    palette = ("#315C68", "#D39139", "#579B82", "#A45B4E")
     st.line_chart(
         demand,
-        color=["#315C68", "#D39139", "#579B82", "#A45B4E"],
+        color=[palette[index % len(palette)] for index in range(len(demand.columns))],
         height=300,
     )
     origins = measurements_frame["origen_dato"].value_counts().to_dict()
