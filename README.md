@@ -187,3 +187,5 @@ y resultados. Con `SITRA_DATABASE_URL`, el almacenamiento selecciona
 PostgreSQL; sin ella, usa SQLite local.
 Los informes presentan el motor de la última simulación para no mezclar métricas
 SUMO y analíticas en una misma comparación.
+#   s i t r a _ m l  
+ 
