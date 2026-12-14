@@ -1,149 +1,190 @@
 # SITRA-ML
 
-**Prototipo modular para la gestión y evaluación de semáforos en BANIC–Sutiaba y PALI–Proquinsa.**
+**A modular prototype for managing and evaluating traffic signals at BANIC–Sutiaba and PALI–Proquinsa.**
 
-Preparación de datos, persistencia, predicción, control adaptativo, simulación y generación de resultados en un solo flujo.
+SITRA-ML brings together traffic-data preparation, storage, demand prediction, adaptive signal control, simulation, and reporting.
 
 > [!WARNING]
-> Los registros de ejemplo son **sintéticos**; no representan conteos de campo de BANIC–Sutiaba ni de PALI–Proquinsa. El sistema no se conecta a semáforos reales ni los modifica. Los resultados de simulación no sustituyen una calibración con datos observados.
+> Example traffic records are **synthetic** and do not represent field counts from BANIC–Sutiaba or PALI–Proquinsa. SITRA-ML does not connect to or control real traffic signals. Simulation results are not a substitute for calibration against observed traffic data.
 
-## Contenido
+## At a glance
 
-- [Requisitos](#requisitos)
-- [Instalación](#instalación)
-- [Comandos disponibles](#comandos-disponibles)
-- [Generación y formato de datos](#generación-y-formato-de-datos)
-- [Simulación y predicción](#simulación-y-predicción)
-- [Tablero Streamlit opcional](#tablero-streamlit-opcional)
-- [Volumen y configuración](#volumen-y-configuración)
-- [Base de datos](#base-de-datos)
+| Area | What it provides |
+|---|---|
+| Data | Generate synthetic counts, import CSV files, interpolate gaps, and store measurements |
+| Prediction | Ridge regression by default, with a decision-tree demand classifier as an alternative |
+| Signal control | Adaptive timing compared with a configurable fixed-time baseline |
+| Simulation | Local analytical engine; optional SUMO/TraCI integration |
+| Outputs | CSV summaries, PNG charts, a PDF report, and an optional local Streamlit dashboard |
 
-## Requisitos
+### Workflow
 
-- Python 3.10 o posterior.
-- SUMO es opcional; se requiere para ejecutar simulaciones con ese motor.
-- Streamlit es opcional y solo se necesita para el tablero web local.
+```mermaid
+flowchart LR
+    A[Generate or import counts] --> B[Validate and interpolate]
+    B --> C[Store in SQLite or PostgreSQL]
+    C --> D[Train demand predictor]
+    D --> E[Simulate fixed and adaptive control]
+    E --> F[Compare metrics]
+    F --> G[CSV, PNG, and PDF reports]
+    F --> H[Optional Streamlit dashboard]
+```
 
-## Instalación
+## Requirements
 
-```powershell
-cd proyecto_sitra_ml
+- Python 3.10 or later.
+- SUMO is optional and is only needed for simulations using that engine.
+- Streamlit is optional and is only needed for the local web dashboard.
+
+## Installation
+
+```bash
+git clone https://github.com/SProtector04/sitra_ml.git
+cd sitra_ml
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+```
+
+Activate the virtual environment and install dependencies:
+
+```bash
+# macOS / Linux
+source .venv/bin/activate
+
+# Windows PowerShell
+# .\.venv\Scripts\Activate.ps1
+
 python -m pip install -r requirements.txt
 python main.py
 ```
 
-Al ejecutar `python main.py` sin argumentos se abre un menú numerado en la terminal. No se instala ni se requiere Streamlit, un navegador o un servidor web para usar la interfaz de línea de comandos.
+Running `python main.py` without arguments opens a numbered command-line menu. The CLI does not require Streamlit, a browser, or a web server.
 
-Los datos y resultados se guardan en SQLite por defecto. PostgreSQL también está implementado: crea la base de datos, instala las dependencias y define `SITRA_DATABASE_URL`, por ejemplo:
+SQLite is used by default. PostgreSQL support is also implemented. Create a database, install the PostgreSQL driver, and set `SITRA_DATABASE_URL`, for example:
 
 ```text
-postgresql://usuario:clave@localhost:5432/sitra_ml
+postgresql://user:password@localhost:5432/sitra_ml
 ```
 
-Después, comprueba la conexión y el esquema con `python main.py verificar-bd`. No se debe considerar PostgreSQL verificado hasta ejecutar este comando contra una instancia disponible.
+Then check the connection and schema with `python main.py verificar-bd`. PostgreSQL should not be considered verified until this command has been run against an available database.
 
-## Comandos disponibles
+## Commands
 
-Cada etapa también se puede ejecutar directamente:
+| Command | Purpose |
+|---|---|
+| `python main.py generar` | Generate synthetic traffic counts |
+| `python main.py importar path/to/counts.csv` | Import traffic counts from CSV |
+| `python main.py interpolar path/to/counts.csv` | Fill gaps and resample a CSV series |
+| `python main.py almacenar` | Store prepared measurements |
+| `python main.py entrenar` | Train the selected predictor |
+| `python main.py simular --engine auto` | Run a simulation using the available engine |
+| `python main.py graficar` | Export charts and a PDF from saved simulation results |
+| `python main.py reportar` | Regenerate and print the summary table |
 
-```powershell
-python main.py generar
+Examples:
+
+```bash
 python main.py generar --scenario alta
 python main.py generar --scenario alta --intersection BANIC_SUTIABA --seed 19
 python main.py generar --interval-seconds 900
-python main.py importar ruta\conteos.csv
-python main.py interpolar ruta\conteos.csv
-python main.py almacenar
-python main.py entrenar
-python main.py simular --engine auto
-python main.py simular --engine analitico
-python main.py simular --engine sumo
-python main.py graficar
+python main.py entrenar --algorithm ridge
+python main.py entrenar --algorithm decision_tree
+python main.py simular --engine sumo --algorithm decision_tree
+python main.py todo --engine sumo --algorithm ridge
 python main.py graficar --engine sumo --algorithm ridge
-python main.py reportar
 ```
 
-`auto` selecciona SUMO/TraCI cuando detecta ambas dependencias; de lo contrario, informa que usará el modelo analítico local. Para seleccionar SUMO explícitamente, instálalo por separado y asegúrate de que `sumo` esté en `PATH` o configura `SUMO_BINARY`. TraCI se instala con `requirements.txt`.
+`auto` selects SUMO/TraCI when both dependencies are detected; otherwise it reports that it will use the local analytical engine. To explicitly select SUMO, install it separately and ensure `sumo` is on `PATH` or set `SUMO_BINARY`. TraCI is installed through `requirements.txt`.
 
-`graficar` lee las métricas de la última ejecución y exporta a `reports/`:
+The `graficar` command exports these files to `reports/`:
 
 - `comparacion_espera.png`
 - `comparacion_demora.png`
 - `comparacion_colas.png`
 - `informe_resultados.pdf`
 
-Si indicas motor o algoritmo, se filtran las ejecuciones correspondientes. Usa `python main.py reportar` para regenerar la tabla resumen y mostrar sus valores en la terminal.
+Use `python main.py reportar` to regenerate the summary table and print its values.
 
-## Generación y formato de datos
+## Traffic data
 
-`generar` acepta escenario, intersección, semilla y resolución como parámetros. `importar` lee archivos CSV e `interpolar` completa huecos y cambia la resolución cuando hace falta.
+`generar` accepts a scenario, intersection, random seed, and interval resolution. `importar` reads CSV files; `interpolar` fills missing observations and changes the resolution when needed.
 
-Los CSV de salida tienen una fila por acceso y estos campos:
+Each long-format CSV row represents one approach and includes:
 
-| Campo | Descripción |
+| Field | Description |
 |---|---|
-| `interseccion_id` | Identificador de la intersección |
-| `acceso` | Acceso de la intersección |
-| `fecha_hora` | Fecha y hora del registro |
-| `intervalo_min` | Duración del intervalo en minutos |
-| `vehiculos` | Conteo de vehículos |
-| `origen_dato` | `real`, `sintetico` o `interpolado` |
-| `escenario` | Escenario de demanda |
-| `semilla` | Semilla usada para generar los datos |
+| `interseccion_id` | Intersection identifier |
+| `acceso` | Intersection approach |
+| `fecha_hora` | Observation date and time |
+| `intervalo_min` | Interval duration in minutes |
+| `vehiculos` | Vehicle count |
+| `origen_dato` | `real`, `sintetico`, or `interpolado` |
+| `escenario` | Demand scenario |
+| `semilla` | Random seed used to generate the record |
 
-Se aceptan estos CSV y el formato ancho anterior. El predictor recibe indicadores de procedencia por acceso para diferenciar datos reales, sintéticos e interpolados.
+The application also accepts the earlier wide-format CSV. The predictor receives data-provenance indicators for each approach, distinguishing real, synthetic, and interpolated records.
 
-Los cinco archivos de `scripts/` son puntos de entrada del sistema. En particular, `04_simular_evaluar.py` usa SUMO/TraCI; no existe un script SUMO paralelo. Los XML de `sumo/` describen la red y la demanda: no son scripts del sistema SITRA-ML.
+The five scripts in `scripts/` are system entry points. In particular, `04_simular_evaluar.py` uses SUMO/TraCI; there is no separate SUMO script. XML files in `sumo/` define the network and demand and are not SITRA-ML scripts.
 
-## Simulación y predicción
+### Example measurement profiles
 
-El predictor predeterminado es **Regresión Ridge**, con un estimador por acceso. Como alternativa, `DecisionTreeClassifier` clasifica cada acceso en demanda baja, media o alta y convierte la clase en su demanda mediana representativa.
+The following figures are existing report outputs for a local sample dataset. The records shown are synthetic and are not field measurements. The original chart labels are in Spanish.
 
-Elige el algoritmo en `config/escenarios.yaml` o al ejecutar `entrenar`, `simular` o `todo`:
+![Distribution of sample measurements across demand scenarios](reports/modelo_bd/mediciones_por_escenario.png)
 
-```powershell
-python main.py entrenar --algorithm ridge
-python main.py entrenar --algorithm decision_tree
-python main.py simular --engine sumo --algorithm decision_tree
-python main.py todo --engine sumo --algorithm ridge
-```
+*Sample measurement distribution by scenario.*
 
-El entrenamiento utiliza el primer 70 % de la serie en orden temporal y la evaluación, el 30 % final. Las semillas de `config/escenarios.yaml` se aplican por igual a ambos controladores para mantener una comparación emparejada.
+![Data provenance of sample measurements](reports/modelo_bd/mediciones_por_origen.png)
 
-El controlador adaptativo distribuye el tiempo de verde según las predicciones por acceso y respeta los límites configurados de verde, amarillo y despeje. El controlador de tiempo fijo sirve como referencia. El ciclo de referencia es de 60 segundos. La evaluación SUMO convierte una hora del tramo reservado para evaluación en rutas individuales y mantiene la misma demanda para ambos controladores.
+*Sample measurement counts by data provenance.*
 
-Los modelos realizan predicción supervisada sencilla: Ridge estima conteos numéricos y el árbol clasifica niveles de demanda. El controlador basado en reglas se compara con el plan fijo; **no se usan redes neuronales ni aprendizaje por refuerzo**.
+## Demand and simulation
 
-## Tablero Streamlit opcional
+The default predictor is **Ridge regression**, with one estimator per approach. As an alternative, `DecisionTreeClassifier` classifies each approach as low, medium, or high demand and maps that class to its representative median demand.
 
-Instala las dependencias del proyecto y ejecuta el tablero local:
+| Scenario | Demand factor |
+|---|---:|
+| Low (`baja`) | 0.55 |
+| Medium (`media`) | 1.00 |
+| High (`alta`) | 1.55 |
 
-```powershell
+Select the algorithm in `config/escenarios.yaml` or pass it to `entrenar`, `simular`, or `todo`. Training uses the first 70% of the time-ordered series; evaluation uses the final 30%. The seeds in `config/escenarios.yaml` are applied to both controllers for a paired comparison.
+
+The adaptive controller allocates green time using approach-level predictions and observes the configured green, yellow, and all-red limits. The fixed-time controller is the baseline; its reference cycle is 60 seconds. For SUMO evaluation, one hour from the reserved evaluation period is converted into individual routes, with the same demand supplied to both controllers.
+
+These are straightforward supervised prediction methods: Ridge estimates numeric counts, while the decision tree classifies demand levels. The rule-based signal controller is compared with the fixed-time plan; **the project does not use neural networks or reinforcement learning**.
+
+### Configured base demand
+
+The values below are rates used to generate synthetic history, in vehicles per hour. **They are not measured traffic counts.**
+
+| Intersection | North | South | East | West | Dominant axis |
+|---|---:|---:|---:|---:|---|
+| BANIC–Sutiaba | 1,800 | 1,700 | 250 | 280 | N–S |
+| PALI–Proquinsa | 250 | 280 | 1,800 | 1,700 | E–W |
+
+The default configuration spans seven days with 225-second intervals (3 minutes 45 seconds), or 2,688 intervals per intersection. Each interval produces four approach rows. A single scenario therefore contains 21,504 rows across both intersections. For comparison, 15-minute intervals produce 672 intervals per intersection. The period and resolution are configurable.
+
+Scenario factors, peak hours, weekend adjustment, noise, seed, and interval length are defined in `config/escenarios.yaml`. The fixed-time reference plan is configurable per intersection and observes the minimum/maximum green limits and 60-second cycle.
+
+## Optional Streamlit dashboard
+
+Install the project dependencies and start the local dashboard:
+
+```bash
 python -m pip install -r requirements.txt
 python -m streamlit run streamlit_app.py
 ```
 
-Streamlit abre el tablero en el navegador usando `localhost`; no lo publica en Internet. Incluye filtros de escenario, intersección, motor y predictor; indicadores de espera, demora, cola y finalización; comparación entre control fijo y adaptativo; y una serie temporal de demanda por acceso con su procedencia. Detén el servidor con `Ctrl+C` en la terminal.
+The dashboard opens in a browser on `localhost`; it is not published to the Internet. It provides filters for scenario, intersection, engine, and predictor; wait, delay, queue, and completion indicators; fixed-versus-adaptive comparisons; and an approach-level demand timeline with data provenance. Stop the server with `Ctrl+C`.
 
-Si prefieres no usar un servidor web, ejecuta `python main.py graficar` para generar los archivos PNG y PDF.
+To avoid the web dashboard, run `python main.py graficar` to export PNG and PDF reports.
 
-## Volumen y configuración
+## Database
 
-La configuración utiliza 7 días, intervalos de **225 segundos (3 min 45 s)** y 2,688 intervalos por intersección. Cada intervalo se exporta como cuatro filas largas —una por acceso—, por lo que un archivo de escenario contiene 21,504 filas para las dos intersecciones. Con intervalos de 15 minutos habría 672 intervalos por intersección. La resolución y el período se pueden configurar.
+`database/schema.sql` defines the tables for intersections, approaches, signal phases, normalized traffic measurements, scenarios, system configuration, controllers, experiments, and results.
 
-Las demandas base de `config/escenarios.yaml` son tasas para generar el histórico sintético, en vehículos por hora; **no son conteos medidos**:
+Set `SITRA_DATABASE_URL` to use PostgreSQL. Without it, the application uses a local SQLite database. Reports show the engine used for the latest simulation so analytical and SUMO metrics are not mixed in one comparison.
 
-| Intersección | Norte | Sur | Este | Oeste | Eje dominante |
-|---|---:|---:|---:|---:|---|
-| BANIC–Sutiaba | 1,800 | 1,700 | 250 | 280 | N–S |
-| PALI–Proquinsa | 250 | 280 | 1,800 | 1,700 | E–O |
+## Repository documentation and figures
 
-Los factores de escenario bajo, medio y alto, la hora pico, los fines de semana, el ruido, la semilla y el intervalo se definen en el YAML. El plan fijo de referencia también es configurable por intersección y respeta los mínimos y máximos de verde y el ciclo de 60 segundos.
-
-## Base de datos
-
-`database/schema.sql` define intersecciones, accesos, fases, mediciones normalizadas por acceso, escenarios, configuración, controladores, experimentos y resultados. Con `SITRA_DATABASE_URL` configurada, el almacenamiento usa PostgreSQL; sin ella, utiliza SQLite local.
-
-Los informes muestran el motor de la última simulación para evitar mezclar métricas SUMO y analíticas en una misma comparación.
+This repository does not currently contain a `docs/` folder or committed dashboard screenshots. The workflow figure above is rendered from Mermaid in GitHub. Existing measurement-profile figures are under `reports/modelo_bd/`; generated simulation charts and the PDF report are available under `reports/` after running the corresponding commands.
